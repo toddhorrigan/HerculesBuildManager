@@ -1,0 +1,7 @@
+{
+  "ComputerName": "EXAMPLE-COMPUTER",
+  "SourceRoot": "C:\\Hercules\\Source",
+  "InstallRoot": "C:\\Hercules\\Hyperion",
+  "LogRoot": "C:\\Hercules\\Logs",
+  "BackupRoot": "C:\\Hercules\\Backups"
+}

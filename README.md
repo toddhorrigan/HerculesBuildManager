@@ -1,0 +1,74 @@
+# HerculesBuildManager 1.0.4
+
+A .NET 10 Windows x64 console utility that reproduces the known-good Hercules Hyperion build procedure recorded on the HP desktop. The interface uses a clean, scrolling classic-terminal style with color for headings, status, warnings, and errors.
+
+## Important first release note
+
+This package contains complete source code and a `Build-HerculesBuildManager.cmd` publisher. Open `HerculesBuildManager.sln` in Visual Studio 2026, or run the CMD file on a Windows computer with the .NET 10 SDK. The publisher creates a self-contained Windows x64 executable under `Published`.
+
+The source was generated and statically reviewed in a Linux build environment that does not contain Visual Studio or the .NET SDK. Therefore the first action on the HP desktop should be to build the solution and run **F2 CHECK ONLY**. Do not select Build until Check Only reports the known-good prerequisites.
+
+## Main keys
+
+- F1 Help; press F1 again for technical help
+- F2 Check Only
+- F5 Build / Rebuild Hercules
+- F6 Backups
+- F7 Logs
+- F8 Folder settings
+- F3 End
+- F12 Exit
+
+## Safety boundaries
+
+- Check Only is read-only except for creating its report log.
+- Visual Studio is detected with `vswhere.exe` and must be version 18.x, which is Visual Studio 2026.
+- Community, Professional, and Enterprise are accepted.
+- Missing Visual Studio components open the official Visual Studio Installer after permission. Version-specific component installation is intentionally left visible in the Installer because component IDs can change.
+- Git updates use `git pull --ff-only`.
+- Unknown local repository changes stop the workflow.
+- `vstools.cmd` is modified only when the exact expected original line is present and only after a timestamped backup.
+- MSVC must report compiler 19.44.x before the build starts.
+- The build uses `Release|x64`.
+- Deployment first stages and verifies the new output. The current installation is backed up and size-verified before replacement. A deployment exception triggers rollback.
+- Backup deletion requires typing `DELETE` exactly.
+
+## Default folders
+
+- Source: `C:\Hercules\Source\hyperion`
+- Build output: `C:\Hercules\Source\hyperion\msvc.AMD64.bin`
+- Installation: `C:\Hercules\Hyperion`
+- Logs: `C:\Hercules\Logs`
+- Backups: `C:\Hercules\Backups`
+
+## Portable files
+
+`settings.json` and `checkpoint.json` are created beside the executable. They contain paths and process state only, never passwords. `Resources\help.json` is editable without recompiling.
+
+## First test
+
+1. Extract the ZIP to a normal writable folder, not Program Files.
+2. Run `Build-HerculesBuildManager.cmd`.
+3. Run `Published\HerculesBuildManager.exe`.
+4. Press F2 for Check Only.
+5. Review the results and log before attempting F5.
+
+## Version 1.0.2
+
+- Added a functional `OPTION ===>` field on the main panel.
+- Accepts options 1-5, X, HELP, END, RETURN, F-keys, and main-menu jump forms such as `=3`.
+- Git inspection now distinguishes recognized `vstools.cmd`, recognized backups, untracked files, and unknown tracked changes.
+- Untracked files are displayed with size and left unchanged; the user decides whether to continue.
+
+## Version 1.0.3
+
+- Added a two-column inner margin to all HBM panel output.
+- Added typed OPTION aliases: CHECK, BUILD, REBUILD, BACKUP, BACKUPS, LOG, LOGS, SETTING, and SETTINGS.
+- Every Y/N prompt now explains exactly what Y does and what N does before asking.
+
+## Version 1.0.4 terminal interface
+- Replaced the ISPF-inspired presentation with a simple classic terminal interface.
+- The console no longer clears between menus or operations.
+- Added the startup banner, MAIN MENU, and descriptive operation headings.
+- Retained color for headings, PASS/WARNING/FAIL states, confirmations, and errors.
+- Renamed option 5 to Change folder locations and added caution text explaining that changes affect future HBM operations but do not move existing files or folders.

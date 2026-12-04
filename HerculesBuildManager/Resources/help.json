@@ -1,0 +1,6 @@
+{
+  "main": {
+    "brief": "HerculesBuildManager checks this Windows computer, builds Hercules Hyperion as Release x64, protects the working installation, and records the result. F2 performs read-only checks. F5 begins the guarded build workflow.",
+    "detailed": "CHECK ONLY creates a log but does not install, edit, update, build, deploy, or delete anything. BUILD verifies Windows x64, Visual Studio 2026 Community/Professional/Enterprise, C++ tools, MSVC 14.44, a Windows SDK, Git, and disk space. Mutating steps require confirmation. The known-good vstools.cmd line is changed only after an exact match and timestamped backup. Deployment uses staging, verifies hercules.exe and herclin.exe, protects the current installation, and restores the verified backup if deployment fails."
+  }
+}
