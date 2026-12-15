@@ -10,7 +10,11 @@ A .NET 10 Windows x64 console utility that reproduces the known-good Hercules Hy
 
 This package contains complete source code and a `Build-HerculesBuildManager.cmd` publisher. Open `HerculesBuildManager.sln` in Visual Studio 2026, or run the CMD file on a Windows computer with the .NET 10 SDK. The publisher creates a self-contained Windows x64 executable under `Published`.
 
-The source was generated and statically reviewed in a Linux build environment that does not contain Visual Studio or the .NET SDK. Therefore the first action on the HP desktop should be to build the solution and run **F2 CHECK ONLY**. Do not select Build until Check Only reports the known-good prerequisites.
+HerculesBuildManager was designed for Windows and developed with assistance from Microsoft Copilot. The application is intended to run on a Windows computer with the required development tools installed.
+
+Before attempting a Hercules Hyperion build, open the HerculesBuildManager solution in Visual Studio 2026 Professional and compile it. Once the application launches, run F2 CHECK ONLY to verify the required build prerequisites.
+
+Proceed with the build only after the prerequisite checks pass.
 
 ## Main keys
 
