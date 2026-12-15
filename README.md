@@ -1,3 +1,7 @@
+# Codes by Copilot however it was designed by Tatertodd
+
+I designed HerculesBuildManager, but Copilot did the coding. The idea came from my struggles trying to compile the Hercules Hyperion source using Visual Studio 2026 Professional. It seemed reasonable to let Copilot help me as a tool. My goal was simple: a down-and-dirty solution that produced a successful build. No fuss. No all-nighters. And guess what? It works.
+
 # HerculesBuildManager 1.0.4
 
 A .NET 10 Windows x64 console utility that reproduces the known-good Hercules Hyperion build procedure recorded on the HP desktop. The interface uses a clean, scrolling classic-terminal style with color for headings, status, warnings, and errors.
