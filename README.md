@@ -63,6 +63,7 @@ Proceed with the build only after the prerequisite checks pass.
 
 ## Version 1.0.2
 
+- I got cute and tried to make it look and feel like an ISPF application but later found it unprofessional looking
 - Added a functional `OPTION ===>` field on the main panel.
 - Accepts options 1-5, X, HELP, END, RETURN, F-keys, and main-menu jump forms such as `=3`.
 - Git inspection now distinguishes recognized `vstools.cmd`, recognized backups, untracked files, and unknown tracked changes.
